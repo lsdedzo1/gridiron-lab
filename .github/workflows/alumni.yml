@@ -1,0 +1,26 @@
+name: Alumni watch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * 4'
+  push:
+    branches: [live-nflverse]
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install nflreadpy==0.2.0
+      - run: python refresh.py && cat weekly.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alumni-watch
+          path: weekly.md

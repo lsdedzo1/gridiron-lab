@@ -80,3 +80,9 @@ g++ -std=c++17 tests/turnover.cpp -o /tmp/gridiron-turnover && /tmp/gridiron-tur
 ```
 
 Developed with AI assistance for research, code, testing and writing.
+
+## Alumni watch
+
+[First live snapshot](weekly.md) · [Refresh history](https://github.com/lsdedzo1/gridiron-lab/actions/workflows/alumni.yml)
+
+The separate weekly report uses nflverse roster, schedule and player data. Run `python -m pip install nflreadpy==0.2.0` and `python refresh.py` to rebuild weekly.md locally. After merge, Thursday runs at 14:17 UTC deliver updated summaries and artifacts in Actions. The committed snapshot stays fixed. A new regular season needs one completed week before the report can run.
